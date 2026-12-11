@@ -178,8 +178,8 @@ function getCampaignData(dateRange) {
       metrics.search_absolute_top_impression_share,
       metrics.search_click_share,
       metrics.search_exact_match_impression_share,
-      metrics.video_view_rate,
-      metrics.video_views,
+      metrics.video_trueview_view_rate,
+      metrics.video_trueview_views,
       metrics.engagements
     FROM campaign
     WHERE ${conditions.join(' AND ')}
@@ -223,8 +223,8 @@ function getCampaignData(dateRange) {
         const conversions = parseFloat(row['metrics.conversions'] || 0);
         const allConversions = parseFloat(row['metrics.all_conversions'] || 0);
         
-        const videoViews = parseInt(row['metrics.video_views'] || 0, 10);
-        const videoViewRate = parseFloat(row['metrics.video_view_rate'] || 0) * 100;
+        const videoViews = parseInt(row['metrics.video_trueview_views'] || 0, 10);
+        const videoViewRate = parseFloat(row['metrics.video_trueview_view_rate'] || 0) * 100;
         const engagements = parseInt(row['metrics.engagements'] || 0, 10);
         
         let interactions = clicks;

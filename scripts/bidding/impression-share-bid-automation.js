@@ -102,7 +102,7 @@ function preloadCampaignImpressionShare() {
       'SELECT CampaignName, SearchTopImpressionShare, SearchAbsoluteTopImpressionShare ' +
       'FROM CAMPAIGN_PERFORMANCE_REPORT ' +
       'WHERE CampaignStatus = "ENABLED" ' +
-      'DURING LAST_' + CONFIG.LOOKBACK_DAYS + '_DAYS'
+      'DURING ' + lastDays(CONFIG.LOOKBACK_DAYS).from + ',' + lastDays(CONFIG.LOOKBACK_DAYS).to
     );
     
     const rows = report.rows();
@@ -152,7 +152,7 @@ function processCampaign(campaign) {
   // Check budget constraints
   const budget = campaign.getBudget();
   const budgetAmount = budget.getAmount();
-  const stats = campaign.getStatsFor(`LAST_${CONFIG.LOOKBACK_DAYS}_DAYS`);
+  const stats = campaign.getStatsFor(lastDays(CONFIG.LOOKBACK_DAYS).from, lastDays(CONFIG.LOOKBACK_DAYS).to);
   const avgDailySpend = stats.getCost() / CONFIG.LOOKBACK_DAYS;
   const budgetUtilization = (avgDailySpend / budgetAmount) * 100;
   
@@ -362,10 +362,10 @@ function processKeyword(keyword, campaign) {
 }
 
 function getKeywordStats(keyword) {
-  const currentPeriod = `LAST_${CONFIG.LOOKBACK_DAYS}_DAYS`;
+  const currentPeriod = lastDays(CONFIG.LOOKBACK_DAYS);
   
   try {
-    const currentStats = keyword.getStatsFor(currentPeriod);
+    const currentStats = keyword.getStatsFor(currentPeriod.from, currentPeriod.to);
     
     if (!currentStats) {
       return null;
@@ -398,7 +398,7 @@ function getImpressionShareForKeyword(keyword, campaign) {
     const campaignIS = campaignISCache[campaignName];
     
     // Get keyword performance to estimate its relative impression share
-    const stats = keyword.getStatsFor(`LAST_${CONFIG.LOOKBACK_DAYS}_DAYS`);
+    const stats = keyword.getStatsFor(lastDays(CONFIG.LOOKBACK_DAYS).from, lastDays(CONFIG.LOOKBACK_DAYS).to);
     const keywordImpressions = stats.getImpressions() || 0;
     
     // Estimate keyword impression share based on performance
@@ -422,7 +422,7 @@ function getImpressionShareForKeyword(keyword, campaign) {
 
 function estimateImpressionShareFromPosition(keyword) {
   try {
-    const stats = keyword.getStatsFor(`LAST_${CONFIG.LOOKBACK_DAYS}_DAYS`);
+    const stats = keyword.getStatsFor(lastDays(CONFIG.LOOKBACK_DAYS).from, lastDays(CONFIG.LOOKBACK_DAYS).to);
     const impressions = stats.getImpressions() || 0;
     const clicks = stats.getClicks() || 0;
     const ctr = clicks > 0 && impressions > 0 ? clicks / impressions : 0;
@@ -692,5 +692,17 @@ function safeGetStats(entity, period) {
   }
 }
 
-// Initialize and run the script
-main();
+// Google Ads calls main() itself. Do not call it here, or bids change twice per run.
+
+/**
+ * Dates for the last N full days, ending yesterday, in the account's time zone.
+ * Google Ads only has named ranges for a few lengths (7, 14, 30), so explicit
+ * dates are used instead. They work for any number of days.
+ */
+function lastDays(days) {
+  var timeZone = AdsApp.currentAccount().getTimeZone();
+  var format = function (daysAgo) {
+    return Utilities.formatDate(new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000), timeZone, 'yyyyMMdd');
+  };
+  return { from: format(days), to: format(1) };
+}

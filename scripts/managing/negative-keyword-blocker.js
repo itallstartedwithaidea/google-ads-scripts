@@ -16,7 +16,7 @@ function main() {
       FROM SEARCH_QUERY_PERFORMANCE_REPORT
       WHERE CampaignName = '${CAMPAIGN_NAME}'
         AND Impressions > 0
-      DURING LAST_${DAYS_TO_ANALYZE}_DAYS
+      DURING ${lastDays(DAYS_TO_ANALYZE).from},${lastDays(DAYS_TO_ANALYZE).to}
     `);
 
     const existingNegatives = getExistingNegatives(CAMPAIGN_NAME, ADD_AT_CAMPAIGN_LEVEL);
@@ -97,4 +97,17 @@ function addNegativeAtCampaignLevel(campaignName, query) {
 function addNegativeAtAdGroupLevel(adGroupId, query, adGroupName) {
   const adGroup = AdsApp.adGroups().withIds([parseInt(adGroupId)]).get().next();
   adGroup.createNegativeKeyword(`[${query}]`);
+}
+
+/**
+ * Dates for the last N full days, ending yesterday, in the account's time zone.
+ * Google Ads only has named ranges for a few lengths (7, 14, 30), so explicit
+ * dates are used instead. They work for any number of days.
+ */
+function lastDays(days) {
+  var timeZone = AdsApp.currentAccount().getTimeZone();
+  var format = function (daysAgo) {
+    return Utilities.formatDate(new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000), timeZone, 'yyyyMMdd');
+  };
+  return { from: format(days), to: format(1) };
 }
