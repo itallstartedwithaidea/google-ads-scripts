@@ -20,7 +20,7 @@ Automate bidding, monitor anomalies, generate reports, manage keywords, audit ac
 
 ## 🏗 What's Inside
 
-This collection brings together **60+ production-tested Google Ads Scripts** organized into 7 categories. Every script includes inline documentation, configurable settings, and Google Sheets integration where applicable.
+This collection brings together **60+ production-tested Google Ads Scripts** organized into 7 categories, plus a community folder. Every script includes inline documentation, configurable settings, and Google Sheets integration where applicable.
 
 | Category | Scripts | Description |
 |----------|---------|-------------|
@@ -31,6 +31,7 @@ This collection brings together **60+ production-tested Google Ads Scripts** org
 | [**Monitoring**](scripts/monitoring/) | 18 | Anomaly detection, budget tracking, broken URLs, quality score alerts |
 | [**Reporting**](scripts/reporting/) | 12 | Search query mining, auction insights, heat maps, ad extension reports |
 | [**Testing**](scripts/testing/) | 2 | A/B testing framework, ad rotation analysis |
+| [**Community**](scripts/community/) | 31 | Scripts by other authors, credited and separately licensed |
 
 ---
 
@@ -159,6 +160,10 @@ Most scripts are designed to run on a schedule:
 | [ab-testing.js](scripts/testing/ab-testing.js) | 537 | Statistical A/B testing framework for ads |
 | [ad-rotate-analysis-V1.js](scripts/testing/ad-rotate-analysis-V1.js) | 619 | Ad rotation performance testing |
 
+### 🌐 Community
+
+[**31 scripts from other authors**](scripts/community/), covering Performance Max, Shopping, pacing, placements, tracking and manager accounts. Each one keeps its author's license.
+
 > Scripts marked with ★ are original scripts by [John Williams / It All Started With A Idea](https://itallstartedwithaidea.com)
 
 ---
@@ -190,7 +195,8 @@ google-ads-scripts/
 │   ├── managing/              ← Keyword, label, and extension management
 │   ├── monitoring/            ← Alerts, anomaly detection, budget tracking
 │   ├── reporting/             ← Search queries, heat maps, auction insights
-│   └── testing/               ← A/B testing frameworks
+│   ├── testing/               ← A/B testing frameworks
+│   └── community/             ← Scripts by other authors, with their licenses
 ├── wiki/                      ← Wiki source pages
 └── docs/                      ← Additional documentation
 ```
@@ -211,7 +217,7 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## 📜 License & Attribution
 
-This repository is licensed under **GPL-2.0**. See [LICENSE](LICENSE) for full terms.
+This repository is licensed under **GPL-2.0**, except [`scripts/community/`](scripts/community/), where each folder has its own license. See [LICENSE](LICENSE) for full terms.
 
 **Attribution:**
 - Scripts marked with ★ are original work by [John Williams / It All Started With A Idea](https://itallstartedwithaidea.com)
